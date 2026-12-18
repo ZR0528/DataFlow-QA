@@ -10,7 +10,7 @@ v0.1.1 工程质量与可复现性更新已在本机完成实现和验证。本�
 
 - [x] GitHub Actions 工作流：push、pull request 和手动触发；Python 3.8.20 与 MySQL 8.0.23 服务；执行完整 pytest 套件。
 - [x] pytest-html 自包含报告，并作为 `pytest-html-report` workflow artifact 保存 14 天。
-- [x] 修正 MySQL 8 默认 `caching_sha2_password` 认证依赖：锁定 `PyMySQL[rsa]`、Python 3.8 可用的 `cryptography==46.0.7`、`cffi` 和 `pycparser` 版本。
+- [x] 修正 MySQL 8 默认 `caching_sha2_password` 认证依赖：锁定 `PyMySQL[rsa]`、Python 3.8 可用的 `cryptography==46.0.7`；按 Python 3.8、3.9、3.10+ 区间锁定兼容的 `cffi`，并锁定 `pycparser`。
 - [x] 集成测试必须显式启用 `DATAFLOW_QA_TEST_MODE=1`，只允许本机回环地址，且源库、目标库名称必须以 `_test` 结尾；保护校验发生在数据库初始化和写入之前。
 - [x] `.env.example` 不含密码默认值；Compose 要求用户显式设置练习用密码；`.env.test` 被 Git 忽略。
 - [x] README 安装、测试、HTML 报告和初学者演示步骤已核对；演示覆盖正常同步、负金额注入、异常检查及恢复。
