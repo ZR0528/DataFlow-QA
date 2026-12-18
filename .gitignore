@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+work/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+reports/*
+!reports/.gitkeep
+outputs/pytest-report.html

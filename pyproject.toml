@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68,<76", "wheel>=0.38,<0.46"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataflow-qa"
+version = "0.1.0"
+description = "电商订单 ETL 数据质量与自动化测试示例项目"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "Faker==30.8.2",
+    "PyMySQL==1.1.1",
+    "python-dotenv==1.0.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==8.3.5",
+    "pytest-html==4.1.1",
+]
+
+[project.scripts]
+dataflow-qa = "dataflow_qa.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
