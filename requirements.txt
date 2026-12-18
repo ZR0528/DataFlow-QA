@@ -1,5 +1,8 @@
 Faker==30.8.2
-PyMySQL==1.1.1
+PyMySQL[rsa]==1.1.1
+cryptography==46.0.7
+cffi==1.17.1
+pycparser==2.22
 python-dotenv==1.0.1
 pytest==8.3.5
 pytest-html==4.1.1

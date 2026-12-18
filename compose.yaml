@@ -3,7 +3,7 @@ services:
     image: mysql:8.0
     container_name: dataflow-qa-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-replace_me_for_local_development}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env before starting local MySQL}
       MYSQL_ROOT_HOST: "%"
       TZ: Asia/Shanghai
     ports:
