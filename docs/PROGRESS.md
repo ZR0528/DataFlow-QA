@@ -4,11 +4,11 @@
 
 ## 当前状态
 
-v0.1.1 工程质量与可复现性更新已在本机完成实现和验证。本次没有增加业务规则或扩展服务。
+v0.1.1 工程质量与可复现性更新已在本机及 GitHub Actions 完成验证。本次没有增加业务规则或扩展服务。
 
 ## 本次完成
 
-- [x] GitHub Actions 工作流：push、pull request 和手动触发；Python 3.8.20 与 MySQL 8.0.23 服务；执行完整 pytest 套件。
+- [x] GitHub Actions 工作流：push、pull request 和手动触发；Python 3.12 与 MySQL 8.0.23 服务；执行完整 pytest 套件。
 - [x] pytest-html 自包含报告，并作为 `pytest-html-report` workflow artifact 保存 14 天。
 - [x] 修正 MySQL 8 默认 `caching_sha2_password` 认证依赖：锁定 `PyMySQL[rsa]`、Python 3.8 可用的 `cryptography==46.0.7`；按 Python 3.8、3.9、3.10+ 区间锁定兼容的 `cffi`，并锁定 `pycparser`。
 - [x] 集成测试必须显式启用 `DATAFLOW_QA_TEST_MODE=1`，只允许本机回环地址，且源库、目标库名称必须以 `_test` 结尾；保护校验发生在数据库初始化和写入之前。
@@ -30,12 +30,12 @@ v0.1.1 工程质量与可复现性更新已在本机完成实现和验证。本�
 | `python -m dataflow_qa.cli demo` | 通过；生成并同步 1,000 位客户和 10,000 笔订单，六项规则全通过。 |
 | CLI 注入 `negative` 后执行 `check` | 预期失败，退出码为 1；有效性规则和逐日金额对账各检出 1 条，并打印示例记录及定位 SQL。 |
 | CLI 执行 `reset` 后再次 `check` | 通过；六项规则全部恢复为通过。 |
+| GitHub Actions `DataFlow QA CI`（run 4，Python 3.12.16、MySQL 8.0.23） | **15 passed in 3.57s**；`pytest-html-report` artifact 上传成功，大小 8,835 字节，保留到 2027-01-01。 |
 
-第一次完整测试曾有 8 个单元测试通过、7 个集成测试因缺少 MySQL 8 默认认证所需的 `cryptography` 依赖而报错。依赖纳入锁定清单后，使用最终锁定版本 `cryptography==46.0.7` 重新安装并重跑；15 项全部通过。最终报告来自通过后的测试运行。
+第一次完整测试曾有 8 个单元测试通过、7 个集成测试因缺少 MySQL 8 默认认证所需的 `cryptography` 依赖而报错。依赖纳入锁定清单后，使用最终锁定版本 `cryptography==46.0.7` 重新安装并重跑；15 项全部通过。GitHub Actions 首两次运行因 Ubuntu runner 不提供 Python 3.8.20 而未进入安装步骤；第三次运行确认 Python 3.12 下 `cffi==1.17.1` 与 cryptography 的依赖约束冲突。工作流改用 Python 3.12，并按 Python 版本区间锁定 cffi 后，第四次运行全部通过并上传报告。
 
 ## 尚未验证
 
-- GitHub Actions 工作流已提交到项目工作区，但本次没有推送或在 GitHub 上触发运行，因此远程 runner 和 artifact 下载尚未验证。
 - 本机没有 Docker / Docker Compose 命令；README 中的 `docker compose up -d mysql`、健康检查和数据卷路径未在本机执行。MySQL 功能使用隔离的本机 MySQL 8.0.23 实例完成验证。
 - 本机 pip 网络访问因代理错误，直接执行 README 的在线 PyPI 安装命令未能完成。通过 PyPI 下载文件的官方元数据校验 SHA-256 后，本地离线安装成功；全新无缓存环境中的在线安装仍需在网络可用的机器复测。
 - 尚未验证连接远程非生产 MySQL。程序默认拒绝远程主机；远程访问需显式启用配置，集成测试仍无条件拒绝远程地址。
@@ -44,7 +44,6 @@ v0.1.1 工程质量与可复现性更新已在本机完成实现和验证。本�
 ## 后续待办
 
 1. 在启用 Docker Desktop 的环境验证 Compose 启动、健康状态及卷持久化。
-2. 推送后检查 GitHub Actions 真实运行结果并下载 HTML artifact。
-3. 在具有正常 PyPI 网络访问的干净 Python 环境复测 README 安装步骤。
+2. 在具有正常 PyPI 网络访问的干净 Python 环境复测 README 安装步骤。
 
-本进度只把本机实际执行通过的内容标记为已验证；CI 配置存在不等于 CI 已在 GitHub 实际运行。
+本进度只把实际执行通过的内容标记为已验证；GitHub CI 已实际运行并上传 artifact。

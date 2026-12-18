@@ -13,7 +13,7 @@ DataFlow QA 是一个面向数据测试、数据库测试和自动化测试学�
 - 独立注入重复订单、空值、负金额、孤儿订单或同步丢失；重复注入同一类缺陷不会不断增加异常，`reset` 可从源库恢复目标数据。
 - 检查失败时显示异常数量、最多 5 条示例和定位 SQL。
 - 单元测试不依赖数据库；集成测试直接操作 MySQL 8，并覆盖六项规则、五类缺陷、重复注入和恢复。
-- GitHub Actions 自动启动隔离的 MySQL 8.0.23 服务、运行完整测试并保存 HTML 测试报告 artifact。
+- GitHub Actions 使用 Python 3.12、启动隔离的 MySQL 8.0.23 服务、运行完整测试并保存 HTML 测试报告 artifact。
 
 ## 架构
 
@@ -147,7 +147,7 @@ Copy-Item .env.test.example .env.test
 .\.venv\Scripts\python.exe -m pytest tests/unit
 ```
 
-GitHub Actions 在每次 push、pull request 和手动触发时启动临时 MySQL 8.0.23 服务，运行完整测试，并把 `pytest-html-report` 作为 workflow artifact 保存 14 天。CI 使用的固定密码只服务于一次性、隔离的 CI MySQL，不可用于本机或生产环境。
+GitHub Actions 在每次 push、pull request 和手动触发时使用 Python 3.12、启动临时 MySQL 8.0.23 服务，运行完整测试，并把 `pytest-html-report` 作为 workflow artifact 保存 14 天。CI 使用的固定密码只服务于一次性、隔离的 CI MySQL，不可用于本机或生产环境。
 
 ## 目录结构
 
